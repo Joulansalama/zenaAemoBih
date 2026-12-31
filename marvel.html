@@ -1,0 +1,965 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARVEL ARCHIVE | Movie Tracker</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #08090d;
+  --panel: #111319;
+  --panel2: #171a22;
+  --red: #e62429;
+  --gold: #e6b85c;
+  --text: #f5f5f7;
+  --muted: #858997;
+  --border: rgba(255,255,255,.08);
+  --green: #55d69e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(230,36,41,.15), transparent 40%),
+    radial-gradient(ellipse at 85% 45%, rgba(100,50,160,.10), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(230,184,92,.07), transparent 45%),
+    #08090d;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .3;
+  animation: float 12s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); opacity:.1; }
+  50% { transform: translateY(-65px); opacity:.55; }
+}
+
+@keyframes reveal {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow:0 0 15px rgba(230,36,41,.12); }
+  50% { box-shadow:0 0 35px rgba(230,36,41,.3); }
+}
+
+/* HEADER */
+
+header {
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,9,13,.8);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo-box {
+  background: var(--red);
+  padding: 3px 9px;
+  border-radius: 3px;
+  color:white;
+  box-shadow: 0 0 20px rgba(230,36,41,.3);
+}
+
+.logo span:last-child { color:var(--gold); }
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.save-status {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 90px 7% 55px;
+  max-width: 1450px;
+  margin:auto;
+  position:relative;
+  animation: reveal .8s ease;
+}
+
+.hero-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.hero-label::before {
+  content:"";
+  width:25px;
+  height:2px;
+  background:var(--gold);
+}
+
+h1 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(65px,10vw,125px);
+  line-height:.85;
+  letter-spacing:-3px;
+  margin:25px 0;
+  text-transform:uppercase;
+  font-weight:900;
+}
+
+h1 span {
+  color:var(--red);
+  text-shadow:0 0 45px rgba(230,36,41,.22);
+}
+
+.hero-description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:510px;
+}
+
+.hero-bottom {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+.stat-pill {
+  padding:11px 16px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.025);
+  border-radius:5px;
+  font-size:11px;
+  color:#aaa;
+  letter-spacing:1px;
+}
+
+.stat-pill strong { color:white; }
+
+/* MAIN */
+
+.container {
+  max-width:1250px;
+  padding:0 6%;
+  margin:auto;
+}
+
+.dashboard {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:18px;
+  margin-bottom:35px;
+  animation:reveal 1s ease;
+}
+
+.panel {
+  background:linear-gradient(145deg,#151820,#101218);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+}
+
+.panel::after {
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  right:-90px;
+  top:-90px;
+  background:rgba(230,36,41,.12);
+  filter:blur(50px);
+}
+
+.panel-title {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.progress-number {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:65px;
+  font-weight:800;
+  margin:10px 0 15px;
+}
+
+.progress-number small {
+  font-size:25px;
+  color:var(--muted);
+}
+
+.progress-track {
+  height:7px;
+  border-radius:10px;
+  background:#292c35;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  border-radius:10px;
+  background:linear-gradient(90deg,#a50e18,var(--red),#ff7474);
+  transition:width .7s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 15px rgba(230,36,41,.5);
+}
+
+.progress-details {
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+.mini-stat {
+  background:rgba(255,255,255,.035);
+  padding:17px;
+  border-radius:7px;
+}
+
+.mini-stat strong {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:32px;
+  display:block;
+}
+
+.mini-stat span {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* CONTROLS */
+
+.controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin:45px 0 25px;
+}
+
+.controls h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:35px;
+  margin:0;
+  text-transform:uppercase;
+}
+
+.search {
+  display:flex;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:0 14px;
+  width:min(100%,290px);
+}
+
+.search input {
+  background:none;
+  border:none;
+  outline:none;
+  color:white;
+  width:100%;
+  padding:13px 8px;
+  font-family:inherit;
+  font-size:12px;
+}
+
+.filters {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.filter {
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--muted);
+  padding:10px 17px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.filter:hover,.filter.active {
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+
+/* SECTIONS */
+
+.saga {
+  margin-bottom:18px;
+  border:1px solid var(--border);
+  background:rgba(17,19,25,.8);
+  border-radius:10px;
+  overflow:hidden;
+  animation:reveal .5s ease both;
+}
+
+.saga-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:23px 25px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.saga-header:hover { background:rgba(255,255,255,.025); }
+
+.saga-heading {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.saga-number {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:28px;
+  color:var(--red);
+  font-weight:800;
+}
+
+.saga-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:25px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+.saga-count {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.chevron {
+  color:var(--muted);
+  transition:transform .3s;
+  font-size:19px;
+}
+
+.saga.closed .chevron { transform:rotate(-90deg); }
+
+.saga-content {
+  border-top:1px solid var(--border);
+  padding:10px 20px 20px;
+}
+
+.saga.closed .saga-content { display:none; }
+
+.movie {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:13px 12px;
+  border-bottom:1px solid rgba(255,255,255,.045);
+  border-radius:5px;
+  transition:.2s;
+}
+
+.movie:last-child { border-bottom:none; }
+
+.movie:hover { background:rgba(255,255,255,.035); }
+
+.movie-check {
+  appearance:none;
+  width:19px;
+  height:19px;
+  flex-shrink:0;
+  border:1.5px solid #535763;
+  border-radius:5px;
+  cursor:pointer;
+  transition:.2s;
+  position:relative;
+}
+
+.movie-check:checked {
+  background:var(--red);
+  border-color:var(--red);
+  box-shadow:0 0 12px rgba(230,36,41,.4);
+}
+
+.movie-check:checked::after {
+  content:"✓";
+  position:absolute;
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  left:3px;
+  top:0;
+}
+
+.movie-info { flex:1; min-width:0; }
+
+.movie-title {
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.movie-year {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.movie.watched .movie-title {
+  color:#747985;
+  text-decoration:line-through;
+}
+
+.movie-tag {
+  font-size:9px;
+  color:var(--gold);
+  letter-spacing:1px;
+  border:1px solid rgba(230,184,92,.2);
+  padding:5px 8px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+
+.movie.watched .movie-tag {
+  color:var(--green);
+  border-color:rgba(85,214,158,.2);
+}
+
+.empty {
+  display:none;
+  text-align:center;
+  padding:55px 15px;
+  color:var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  margin-top:65px;
+  padding:35px 6%;
+  text-align:center;
+  color:#666b78;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+footer strong { color:var(--red); }
+
+/* BUTTONS */
+
+button { font-family:inherit; }
+
+.reset {
+  border:1px solid rgba(230,36,41,.4);
+  background:rgba(230,36,41,.08);
+  color:#ff777b;
+  padding:11px 16px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.reset:hover { background:var(--red); color:white; }
+
+@media(max-width:700px) {
+  header { padding:0 5%; height:65px; }
+  .logo { font-size:21px; }
+  .save-status { display:none; }
+  .hero { padding:65px 6% 35px; }
+  .dashboard { grid-template-columns:1fr; }
+  .container { padding:0 5%; }
+  .saga-header { padding:18px 15px; }
+  .saga-name { font-size:21px; }
+  .saga-content { padding:8px 10px 15px; }
+  .movie-tag { font-size:8px; }
+  .controls { align-items:flex-start; }
+  .search { width:100%; }
+  .progress-number { font-size:55px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-box">MARVEL</div>
+    <span>ARCHIVE</span>
+  </div>
+  <div class="header-right">
+    <div class="save-status">● PROGRESS SAVED LOCALLY</div>
+    <button class="reset" onclick="resetProgress()">RESET</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">THE ULTIMATE MOVIE COLLECTION</div>
+  <h1>YOUR<br><span>MARVEL</span><br>JOURNEY.</h1>
+  <p class="hero-description">
+    Every hero. Every universe. Every saga.
+    Your personal mission to experience the entire Marvel cinematic universe.
+    Track every movie you've watched.
+  </p>
+  <div class="hero-bottom">
+    <div class="stat-pill">COLLECTION: <strong id="totalHero">0 MOVIES</strong></div>
+    <div class="stat-pill">STATUS: <strong>YOUR MISSION STARTS NOW</strong></div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="dashboard">
+    <div class="panel">
+      <div class="panel-title">YOUR MARVEL PROGRESS</div>
+      <div class="progress-number"><span id="percentage">0</span><small>%</small></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-details">
+        <span id="watchedCount">0 movies completed</span>
+        <span id="remainingCount">0 remaining</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">MISSION STATISTICS</div>
+      <div class="stats-grid">
+        <div class="mini-stat">
+          <strong id="watchedStat">0</strong>
+          <span>Watched</span>
+        </div>
+        <div class="mini-stat">
+          <strong id="remainingStat">0</strong>
+          <span>Remaining</span>
+        </div>
+        <div class="mini-stat">
+          <strong id="universeStat">5</strong>
+          <span>Collections</span>
+        </div>
+        <div class="mini-stat">
+          <strong id="percentStat">0%</strong>
+          <span>Completed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <h2>THE COLLECTION</h2>
+    <div class="search">
+      <span>⌕</span>
+      <input id="search" type="text" placeholder="Search Marvel movies..." oninput="render()">
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" onclick="setFilter('all',this)">ALL MOVIES</button>
+    <button class="filter" onclick="setFilter('unwatched',this)">UNWATCHED</button>
+    <button class="filter" onclick="setFilter('watched',this)">WATCHED</button>
+  </div>
+
+  <div id="collection"></div>
+  <div class="empty" id="empty">
+    <div style="font-size:35px;margin-bottom:12px">◉</div>
+    No movies found. Try another search.
+  </div>
+
+</main>
+
+<footer>
+  MARVEL ARCHIVE &nbsp; | &nbsp; YOUR PERSONAL CINEMATIC JOURNEY
+  <br><br>
+  NOT AN OFFICIAL MARVEL PRODUCT.
+</footer>
+
+<script>
+
+/* MOVIE DATABASE */
+
+const collections = [
+{
+name:"Infinity Saga",
+subtitle:"The beginning of everything • 2008–2019",
+movies:[
+["Iron Man",2008],
+["The Incredible Hulk",2008],
+["Iron Man 2",2010],
+["Thor",2011],
+["Captain America: The First Avenger",2011],
+["The Avengers",2012],
+["Iron Man 3",2013],
+["Thor: The Dark World",2013],
+["Captain America: The Winter Soldier",2014],
+["Guardians of the Galaxy",2014],
+["Avengers: Age of Ultron",2015],
+["Ant-Man",2015],
+["Captain America: Civil War",2016],
+["Doctor Strange",2016],
+["Guardians of the Galaxy Vol. 2",2017],
+["Spider-Man: Homecoming",2017],
+["Thor: Ragnarok",2017],
+["Black Panther",2018],
+["Avengers: Infinity War",2018],
+["Ant-Man and the Wasp",2018],
+["Captain Marvel",2019],
+["Avengers: Endgame",2019],
+["Spider-Man: Far From Home",2019]
+]
+},
+{
+name:"Multiverse Saga",
+subtitle:"New heroes. New realities. • 2021–2026",
+movies:[
+["Black Widow",2021],
+["Shang-Chi and the Legend of the Ten Rings",2021],
+["Eternals",2021],
+["Spider-Man: No Way Home",2021],
+["Doctor Strange in the Multiverse of Madness",2022],
+["Thor: Love and Thunder",2022],
+["Black Panther: Wakanda Forever",2022],
+["Ant-Man and the Wasp: Quantumania",2023],
+["Guardians of the Galaxy Vol. 3",2023],
+["The Marvels",2023],
+["Deadpool & Wolverine",2024],
+["Captain America: Brave New World",2025],
+["Thunderbolts*",2025],
+["The Fantastic Four: First Steps",2025],
+["Spider-Man: Brand New Day",2026],
+["Avengers: Doomsday",2026]
+]
+},
+{
+name:"Spider-Man Universe",
+subtitle:"Three generations of web-slingers",
+movies:[
+["Spider-Man",2002],
+["Spider-Man 2",2004],
+["Spider-Man 3",2007],
+["The Amazing Spider-Man",2012],
+["The Amazing Spider-Man 2",2014],
+["Spider-Man: Into the Spider-Verse",2018],
+["Spider-Man: Across the Spider-Verse",2023]
+]
+},
+{
+name:"X-Men Universe",
+subtitle:"Mutants. Legends. The X-Men.",
+movies:[
+["X-Men",2000],
+["X2: X-Men United",2003],
+["X-Men: The Last Stand",2006],
+["X-Men Origins: Wolverine",2009],
+["X-Men: First Class",2011],
+["The Wolverine",2013],
+["X-Men: Days of Future Past",2014],
+["X-Men: Apocalypse",2016],
+["Logan",2017],
+["Dark Phoenix",2019],
+["The New Mutants",2020]
+]
+},
+{
+name:"Other Marvel Universes",
+subtitle:"The rest of the Marvel multiverse",
+movies:[
+["Deadpool",2016],
+["Deadpool 2",2018],
+["Fantastic Four",2005],
+["Fantastic Four: Rise of the Silver Surfer",2007],
+["Fantastic Four",2015],
+["Blade",1998],
+["Blade II",2002],
+["Blade: Trinity",2004],
+["Ghost Rider",2007],
+["Ghost Rider: Spirit of Vengeance",2011],
+["Venom",2018],
+["Venom: Let There Be Carnage",2021],
+["Morbius",2022],
+["Madame Web",2024],
+["Venom: The Last Dance",2024],
+["Kraven the Hunter",2024],
+["Howard the Duck",1986],
+["Daredevil",2003],
+["Hulk",2003],
+["The Punisher",2004],
+["Elektra",2005],
+["Punisher: War Zone",2008]
+]
+},
+{
+name:"Upcoming Marvel",
+subtitle:"The next chapter",
+movies:[
+["Avengers: Secret Wars",2027]
+]
+}
+];
+
+/* APP STATE */
+
+const STORAGE_KEY = "marvel_archive_progress_v1";
+
+let watched = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let currentFilter = "all";
+
+const allMovies = collections.flatMap((group,i) =>
+  group.movies.map((movie,j) => ({
+    id:`${i}-${j}`,
+    name:movie[0],
+    year:movie[1],
+    group:i
+  }))
+);
+
+function save() {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(watched));
+}
+
+function setFilter(filter,button) {
+  currentFilter = filter;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  render();
+}
+
+function toggleMovie(id,checked) {
+  watched[id] = checked;
+  save();
+  updateStats();
+
+  const movie = document.querySelector(`[data-id="${id}"]`);
+  if(movie) {
+    movie.classList.toggle("watched",checked);
+    movie.querySelector(".movie-tag").textContent =
+      checked ? "✓ COMPLETED" : "TO WATCH";
+  }
+
+  render();
+}
+
+function updateStats() {
+  const total = allMovies.length;
+  const count = allMovies.filter(m=>watched[m.id]).length;
+  const remaining = total-count;
+  const percent = Math.round(count/total*100);
+
+  document.getElementById("percentage").textContent=percent;
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("watchedCount").textContent=count+" movies completed";
+  document.getElementById("remainingCount").textContent=remaining+" remaining";
+  document.getElementById("watchedStat").textContent=count;
+  document.getElementById("remainingStat").textContent=remaining;
+  document.getElementById("percentStat").textContent=percent+"%";
+  document.getElementById("totalHero").textContent=total+" MOVIES";
+}
+
+function render() {
+  const collection = document.getElementById("collection");
+  const query = document.getElementById("search").value.toLowerCase();
+
+  collection.innerHTML="";
+  let visibleCount=0;
+
+  collections.forEach((group,i)=>{
+    const movies=group.movies.map((movie,j)=>({
+      id:`${i}-${j}`,
+      name:movie[0],
+      year:movie[1],
+      watched:!!watched[`${i}-${j}`]
+    })).filter(movie=>{
+      const matchesSearch=movie.name.toLowerCase().includes(query);
+      const matchesFilter=
+        currentFilter==="all" ||
+        (currentFilter==="watched" && movie.watched) ||
+        (currentFilter==="unwatched" && !movie.watched);
+
+      return matchesSearch && matchesFilter;
+    });
+
+    if(!movies.length) return;
+
+    visibleCount+=movies.length;
+
+    const section=document.createElement("section");
+    section.className="saga";
+
+    const completed=movies.filter(m=>m.watched).length;
+
+    const header=document.createElement("div");
+    header.className="saga-header";
+    header.innerHTML=`
+      <div class="saga-heading">
+        <div class="saga-number">${String(i+1).padStart(2,"0")}</div>
+        <div>
+          <div class="saga-name">${group.name}</div>
+          <div class="saga-count">${group.subtitle} · ${completed}/${movies.length} completed</div>
+        </div>
+      </div>
+      <div class="chevron">⌄</div>
+    `;
+
+    header.onclick=()=>section.classList.toggle("closed");
+
+    const content=document.createElement("div");
+    content.className="saga-content";
+
+    movies.forEach(movie=>{
+      const row=document.createElement("div");
+      row.className="movie"+(movie.watched?" watched":"");
+      row.dataset.id=movie.id;
+
+      const checkbox=document.createElement("input");
+      checkbox.type="checkbox";
+      checkbox.className="movie-check";
+      checkbox.checked=movie.watched;
+      checkbox.setAttribute("aria-label","Mark "+movie.name+" as watched");
+
+      checkbox.onchange=()=>toggleMovie(movie.id,checkbox.checked);
+
+      const info=document.createElement("div");
+      info.className="movie-info";
+
+      const title=document.createElement("div");
+      title.className="movie-title";
+      title.textContent=movie.name;
+
+      const year=document.createElement("div");
+      year.className="movie-year";
+      year.textContent=movie.year;
+
+      info.append(title,year);
+
+      const tag=document.createElement("div");
+      tag.className="movie-tag";
+      tag.textContent=movie.watched?"✓ COMPLETED":"TO WATCH";
+
+      row.append(checkbox,info,tag);
+      content.appendChild(row);
+    });
+
+    section.append(header,content);
+    collection.appendChild(section);
+  });
+
+  document.getElementById("empty").style.display=
+    visibleCount===0?"block":"none";
+
+  updateStats();
+}
+
+function resetProgress() {
+  if(confirm("Are you sure you want to reset ALL your Marvel progress?")) {
+    watched={};
+    save();
+    render();
+  }
+}
+
+/* ANIMATED PARTICLES */
+
+const particleContainer=document.getElementById("particles");
+
+for(let i=0;i<65;i++) {
+  const particle=document.createElement("div");
+  particle.className="particle";
+  particle.style.left=Math.random()*100+"%";
+  particle.style.top=Math.random()*100+"%";
+  particle.style.animationDelay=(-Math.random()*12)+"s";
+  particle.style.animationDuration=(8+Math.random()*12)+"s";
+  particleContainer.appendChild(particle);
+}
+
+/* INITIALIZE */
+
+render();
+
+</script>
+</body>
+</html>
